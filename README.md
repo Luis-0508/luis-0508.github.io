@@ -1,38 +1,47 @@
-# Luis — personal website
+# Luis — personal journal
 
-A small personal portfolio about systems administration, homelab infrastructure, software projects, and technical notes. German is the default language, with a complete English version.
+I use this static website to introduce my work in systems administration, share my software projects and document what I learn in my homelab.
 
-## Pages
+The default language is **English** at `/`; the full German version is at `/de/`. I designed the site as a restrained, warm editorial journal rather than a software product landing page. Everything is plain HTML and CSS. I don't use a client-side framework, analytics or external font services.
 
-- German home: /
-- English home: /en/
-- German technical note: /notizen/monitoring.html
-- English technical note: /en/notes/monitoring.html
+## Pages and compatibility
 
-The site is intentionally static: semantic HTML, one shared CSS file, no client-side runtime dependencies, no analytics, and no external fonts. It uses Luis's GitHub avatar and includes canonical metadata, hreflang links, a sitemap, and a minimal favicon.
+- English homepage: `/`
+- German homepage: `/de/`
+- English monitoring note: `/notes/monitoring.html`
+- German monitoring note: `/de/notizen/monitoring.html`
+
+I retain HTML redirects for `/en/`, `/en/notes/monitoring.html` and `/notizen/monitoring.html` so older links keep working.
+
+## Design and image sources
+
+I use local system-font stacks, a warm charcoal and copper palette, my GitHub avatar and two illustrative editorial images loaded from Unsplash:
+
+- Coding workspace: `https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1500&q=82`
+- Server infrastructure: `https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1300&q=82`
+
+These photographs are **not** images of my real desk, my servers or screenshots of NERVE. The CYKLA graphic is an abstract CSS illustration, not an application screenshot. Unsplash's license permits this use; I would replace editorial imagery with my own photographs when suitable images are available. Because those images and my avatar load from third-party hosts, the page makes requests to Unsplash and GitHub.
 
 ## Local preview
 
-From the repository root:
+From the repository root, run:
 
-    python3 -m http.server 8000
+```sh
+python3 -m http.server 8000
+```
 
-Open http://localhost:8000/ and http://localhost:8000/en/. Review both articles and test mobile and desktop widths as well.
+I can then review `http://localhost:8000/`, `/de/`, `/notes/monitoring.html` and `/de/notizen/monitoring.html` at desktop and mobile widths.
 
 ## Checks
 
-Run:
+```sh
+python3 scripts/check_site.py
+```
 
-    python3 scripts/check_site.py
-
-GitHub Actions runs the same validation on pull requests and pushes to main.
+GitHub Actions runs the same script on pull requests and pushes to `main`. I review the pull-request preview before merging.
 
 ## Content and publishing
 
-- NERVE and Cykla are private projects. Their descriptions are deliberately high-level and neither project links to a private repository.
-- The exact LinkedIn profile URL is still needed. Add it to both contact sections once Luis provides it; never guess the URL.
-- The repository must remain private during review. After approval, make it public, merge the pull request, and enable GitHub Pages for main at the repository root.
-- This pull request does not change repository visibility or enable Pages.
-- Do not disclose employer infrastructure details, internal network information, credentials, or unapproved personal details.
+I describe NERVE and CYKLA at a high level because their repositories are private. I do not publish their internal screenshots, source code or unannounced features. I also avoid employer infrastructure details, invented achievements and made-up metrics. I will add LinkedIn after I have confirmed the exact profile URL.
 
-See AGENTS.md for design, editorial, and contribution guidance.
+For contribution and editorial rules, see [AGENTS.md](AGENTS.md).
