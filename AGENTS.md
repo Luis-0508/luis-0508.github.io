@@ -7,6 +7,7 @@ This is Luis's personal website, not a business website.
 - Avoid generic AI-generated portfolio patterns, fake terminals, animated skill bars, stock illustrations, decorative charts, and invented metrics.
 - Prefer semantic HTML and modern CSS. Add JavaScript or a framework only when a specific requirement justifies it.
 - Maintain German and English equally. When editing one page, review its counterpart, metadata, and language links.
+- Write all public-facing editorial copy in Luis's first-person perspective (German: ich/mein, English: I/my), including project descriptions, background, homelab, notes, contact, metadata, and article text. Keep labels, product names, and technical facts natural; do not force pronouns into navigation.
 - Ensure responsive layouts, keyboard navigation, visible focus states, meaningful alt text, and reduced-motion support.
 
 ## Privacy and accuracy
