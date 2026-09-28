@@ -15,12 +15,15 @@ I retain HTML redirects for `/en/`, `/en/notes/monitoring.html` and `/notizen/mo
 
 ## Design and image sources
 
-I use local system-font stacks, a warm charcoal and copper palette, my GitHub avatar and two illustrative editorial images loaded from Unsplash:
+I use a working-notebook concept: warm olive charcoal, cream paper and copper, with system serif headlines, quiet sans-serif introductions and monospace annotations. I give NERVE a broad typographic treatment and CYKLA an inset, softer one. These are project titles, not screenshots or product interfaces. My journal has a paper-toned index and a narrow serif reading column. I describe my homelab through actual areas of practice; I can add a real photograph or diagram alongside that ledger later.
 
-- Coding workspace: `https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1500&q=82`
-- Server infrastructure: `https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1300&q=82`
+I removed both Unsplash photographs and the decorative lab diagram. My only image dependency is my existing GitHub avatar, requested at 384 pixels for a maximum 192 CSS-pixel display:
 
-These photographs are **not** images of my real desk, my servers or screenshots of NERVE. The CYKLA graphic is an abstract CSS illustration, not an application screenshot. Unsplash's license permits this use; I would replace editorial imagery with my own photographs when suitable images are available. Because those images and my avatar load from third-party hosts, the page makes requests to Unsplash and GitHub.
+- Source: `https://avatars.githubusercontent.com/u/43929895?v=4&s=384`
+- Rights/context: my existing profile asset, retained from the original site; no new stock or third-party licensed imagery is introduced.
+- Hosting: the avatar is served by GitHub, so loading a homepage sends an image request to GitHub. Articles request no external images. The image has explicit dimensions and descriptive alternative text.
+
+I use no external font CDNs, tracking, client-side JavaScript or build step.
 
 ## Local preview
 
