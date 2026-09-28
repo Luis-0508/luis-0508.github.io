@@ -1,44 +1,47 @@
-# My personal website
+# Luis — personal journal
 
-I use this repository for my personal portfolio at [luis-0508.github.io](https://luis-0508.github.io/). I write about my work in systems administration, the infrastructure I run in my homelab, my software projects, and lessons from troubleshooting and operating systems.
+I use this static website to introduce my work in systems administration, share my software projects and document what I learn in my homelab.
 
-I write the public-facing content in the first person in both languages. I use English as the default language and maintain the German version alongside it.
+The default language is **English** at `/`; the full German version is at `/de/`. I designed the site as a restrained, warm editorial journal rather than a software product landing page. Everything is plain HTML and CSS. I don't use a client-side framework, analytics or external font services.
 
-## Pages and languages
+## Pages and compatibility
 
-| Page | English (default) | German |
-| --- | --- | --- |
-| Portfolio | [/](https://luis-0508.github.io/) | [/de/](https://luis-0508.github.io/de/) |
-| Monitoring note | [/notes/monitoring.html](https://luis-0508.github.io/notes/monitoring.html) | [/de/notizen/monitoring.html](https://luis-0508.github.io/de/notizen/monitoring.html) |
+- English homepage: `/`
+- German homepage: `/de/`
+- English monitoring note: `/notes/monitoring.html`
+- German monitoring note: `/de/notizen/monitoring.html`
 
-I keep the former `/en/`, `/en/notes/monitoring.html`, and `/notizen/monitoring.html` addresses as noindex redirects so existing links can still reach the correct content. I use canonical URLs and hreflang links on the four current pages.
+I retain HTML redirects for `/en/`, `/en/notes/monitoring.html` and `/notizen/monitoring.html` so older links keep working.
 
-## Design and implementation
+## Design and image sources
 
-I keep the site deliberately small: semantic HTML, one shared CSS file, and no client-side framework or runtime dependencies. I use a restrained dark layout, responsive typography, my GitHub avatar, a minimal favicon, and visible keyboard focus. I don't add analytics, trackers, or external font services.
+I use local system-font stacks, a warm charcoal and copper palette, my GitHub avatar and two illustrative editorial images loaded from Unsplash:
 
-I describe NERVE and Cykla only at the level I've approved for public sharing. I don't link to their private repositories or present planned features as finished. I haven't added a LinkedIn link because I still need to provide my exact profile URL; I don't want a guessed profile or a placeholder link.
+- Coding workspace: `https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1500&q=82`
+- Server infrastructure: `https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1300&q=82`
 
-## Preview and checks
+These photographs are **not** images of my real desk, my servers or screenshots of NERVE. The CYKLA graphic is an abstract CSS illustration, not an application screenshot. Unsplash's license permits this use; I would replace editorial imagery with my own photographs when suitable images are available. Because those images and my avatar load from third-party hosts, the page makes requests to Unsplash and GitHub.
 
-I preview the site locally from the repository root:
+## Local preview
+
+From the repository root, run:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-I then open `http://localhost:8000/` for English and `http://localhost:8000/de/` for German. I check both monitoring articles and the legacy redirects at desktop and mobile widths.
+I can then review `http://localhost:8000/`, `/de/`, `/notes/monitoring.html` and `/de/notizen/monitoring.html` at desktop and mobile widths.
 
-Before I merge changes, I run:
+## Checks
 
 ```sh
 python3 scripts/check_site.py
 ```
 
-I also use the GitHub Actions `Check static site` workflow for pull requests and pushes to `main`. When the workflow succeeds, its `portfolio-preview` artifact contains the pages and assets I can inspect before merging.
+GitHub Actions runs the same script on pull requests and pushes to `main`. I review the pull-request preview before merging.
 
-## Publishing and contributions
+## Content and publishing
 
-I keep the website source public but make content changes through feature branches and English-language pull requests. I review the published copy, especially details about my private projects, before merging. GitHub Pages can deploy the reviewed site from `main` at the repository root once it is configured.
+I describe NERVE and CYKLA at a high level because their repositories are private. I do not publish their internal screenshots, source code or unannounced features. I also avoid employer infrastructure details, invented achievements and made-up metrics. I will add LinkedIn after I have confirmed the exact profile URL.
 
-I keep implementation and editorial guidance in [AGENTS.md](./AGENTS.md). I don't include private infrastructure details, employer systems, internal network addresses, or credentials in public content.
+For contribution and editorial rules, see [AGENTS.md](AGENTS.md).

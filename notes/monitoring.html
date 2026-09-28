@@ -2,38 +2,35 @@
 <html lang="en" id="top">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#111416">
+<meta name="theme-color" content="#171613">
 <title>How I approach monitoring. — Luis</title>
-<meta name="description" content="I distinguish between a reachable host and a working service. When I set up monitoring, I first ask what question each signal should answer.">
+<meta name="description" content="I explain how I choose monitoring signals and investigate a service beyond its basic availability.">
 <link rel="canonical" href="https://luis-0508.github.io/notes/monitoring.html">
-<link rel="alternate" hreflang="de" href="https://luis-0508.github.io/de/notizen/monitoring.html">
 <link rel="alternate" hreflang="en" href="https://luis-0508.github.io/notes/monitoring.html">
+<link rel="alternate" hreflang="de" href="https://luis-0508.github.io/de/notizen/monitoring.html">
 <link rel="alternate" hreflang="x-default" href="https://luis-0508.github.io/notes/monitoring.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="How I approach monitoring.">
-<meta property="og:description" content="I distinguish between a reachable host and a working service. When I set up monitoring, I first ask what question each signal should answer.">
+<meta property="og:title" content="How I approach monitoring. — Luis">
+<meta property="og:description" content="I explain how I choose monitoring signals and investigate a service beyond its basic availability.">
 <meta property="og:url" content="https://luis-0508.github.io/notes/monitoring.html">
-<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-<link rel="stylesheet" href="../assets/styles.css">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/styles.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="shell header-inner">
-<a class="wordmark" href="../index.html" aria-label="Luis — home">luis<span>.</span></a>
-<nav class="site-nav" aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#projekte">Projects</a><a href="../index.html#homelab">Homelab</a><a href="../index.html#notizen">Notes</a><a href="../index.html#kontakt">Contact</a></nav>
-<nav class="language-nav" aria-label="Choose language"><a href="../de/notizen/monitoring.html" hreflang="de" lang="de">DE</a><span aria-hidden="true">/</span><a href="./monitoring.html" hreflang="en" lang="en" aria-current="page">EN</a></nav>
-</div></header>
-<main id="main" class="article-main"><article class="shell article-shell">
-<a class="article-back text-link" href="../index.html#notizen">← Back to the notes</a>
-<header class="article-header"><p class="eyebrow">TECHNICAL NOTE / MONITORING</p><h1>How I approach monitoring.</h1><p class="article-lead">I distinguish between a reachable host and a working service. When I set up monitoring, I first ask what question each signal should answer.</p></header>
+<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="shell header-inner">
+<a class="wordmark" href="/" aria-label="Luis — home">luis<span>.</span></a>
+<nav class="site-nav" aria-label="Main navigation"><a href="/#work">Work</a><a href="/#journal">Journal</a><a href="/#homelab">Homelab</a><a href="/#about">About</a><a href="/#contact">Contact</a></nav>
+<nav class="language-nav" aria-label="Choose language"><a href="/notes/monitoring.html" hreflang="en" lang="en" aria-current="page">EN</a><span aria-hidden="true">/</span><a href="/de/notizen/monitoring.html" hreflang="de" lang="de">DE</a></nav>
+</div></header><main id="main" class="article-main"><article class="shell article-shell">
+<a class="article-back inline-link" href="/#journal">← Back to the journal</a>
+<header class="article-header"><p class="kicker">FIELD NOTE / MONITORING</p><h1>How I approach monitoring.</h1><p class="article-lead">I distinguish between a reachable host and a working service. When I set up monitoring, I first ask what question each signal should answer.</p></header>
 <div class="article-body"><section><h2>Three questions I ask myself</h2><p>I first check whether the service itself is reachable. I test the application's HTTP response instead of relying only on ping or an open port.</p><p>I then look at CPU, memory, storage usage, and error rates. I want to spot meaningful changes rather than interpret numbers without a baseline.</p><p>When a check fails, I use logs and events to diagnose it. I also want a clear answer to whether the service actually works for its users.</p></section>
 <section><h2>I check the service before diagnosing the cause</h2><p>If a host answers ping but the web application returns an error, a host-only check would still look green to me. That's why I check the application endpoint and consider what users can actually access.</p><p>I separate availability from root-cause diagnosis. I use Uptime Kuma for targeted availability checks and Zabbix for additional system states and metrics. I choose each signal for the question it answers, not for how its dashboard looks.</p></section>
 <section><h2>I want alerts I can act on</h2><p>Before adding a notification, I want three questions answered: What does this signal mean? When does it genuinely matter? What can I investigate or do when it fires?</p><p>When I can't answer those questions, I quickly end up with notifications I'd eventually ignore. I prefer a small set of dependable checks to a dashboard full of numbers without purpose.</p></section></div>
-<div class="article-end"><a class="text-link" href="../index.html#notizen">← Back to the notes</a></div>
-</article></main>
-<footer class="site-footer"><div class="shell footer-inner"><span>© Luis</span><span>I don't use tracking or external fonts on my website.</span><a href="#top" aria-label="Back to top">↑</a></div></footer>
+<div class="article-end"><a class="inline-link" href="/#journal">← Back to the journal</a></div>
+</article></main><footer class="site-footer"><div class="shell footer-inner"><a class="footer-wordmark" href="/">luis<span>.</span></a><p>I don't run analytics or use external fonts. Editorial photographs are illustrative and loaded from Unsplash; my portrait loads from GitHub.</p><a class="back-top" href="#top" aria-label="Back to top">↑</a></div></footer>
 </body>
 </html>

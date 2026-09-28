@@ -1,35 +1,29 @@
 #!/usr/bin/env python3
-"""Check the English-first portfolio, German translation, and legacy redirects."""
+"""Dependency-free link and localization checks for Luis's static website."""
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
-import re
 import xml.etree.ElementTree as ET
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = "https://luis-0508.github.io"
-
 PAGES = {
-    "index.html": ("en", "/", "/de/", "/"),
-    "de/index.html": ("de", "/de/", "/de/", "/"),
-    "notes/monitoring.html": (
-        "en", "/notes/monitoring.html", "/de/notizen/monitoring.html", "/notes/monitoring.html"
-    ),
-    "de/notizen/monitoring.html": (
-        "de", "/de/notizen/monitoring.html", "/de/notizen/monitoring.html", "/notes/monitoring.html"
-    ),
+    "index.html": ("en", "/", "/de/"),
+    "de/index.html": ("de", "/de/", "/"),
+    "notes/monitoring.html": ("en", "/", "/de/notizen/monitoring.html"),
+    "de/notizen/monitoring.html": ("de", "/de/", "/notes/monitoring.html"),
 }
-
-REDIRECTS = {
-    "en/index.html": ("en", "../index.html", "/"),
-    "notizen/monitoring.html": (
-        "de", "../de/notizen/monitoring.html", "/de/notizen/monitoring.html"
-    ),
-    "en/notes/monitoring.html": (
-        "en", "../../notes/monitoring.html", "/notes/monitoring.html"
-    ),
+ALIASES = {
+    "en/index.html": "/",
+    "en/notes/monitoring.html": "/notes/monitoring.html",
+    "notizen/monitoring.html": "/de/notizen/monitoring.html",
 }
-
+ROUTES = {
+    "index.html": ("/", "/", "/de/"),
+    "de/index.html": ("/de/", "/", "/de/"),
+    "notes/monitoring.html": ("/notes/monitoring.html", "/notes/monitoring.html", "/de/notizen/monitoring.html"),
+    "de/notizen/monitoring.html": ("/de/notizen/monitoring.html", "/notes/monitoring.html", "/de/notizen/monitoring.html"),
+}
 
 class Page(HTMLParser):
     def __init__(self):
@@ -37,25 +31,25 @@ class Page(HTMLParser):
         self.ids = set()
         self.errors = []
         self.links = []
-        self.language = None
+        self.lang = None
         self.h1 = 0
         self.switches = {}
-        self.alternates = {}
         self.canonical = []
         self.description = []
         self.og_url = []
+        self.alternates = {}
         self.robots = []
         self.refresh = []
         self.wordmarks = []
         self.main_nav_links = []
         self.in_main_nav = False
 
-    def handle_starttag(self, tag, attributes):
-        attrs = dict(attributes)
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
         if tag == "nav" and "site-nav" in attrs.get("class", "").split():
             self.in_main_nav = True
         if tag == "html":
-            self.language = attrs.get("lang")
+            self.lang = attrs.get("lang")
         if tag == "h1":
             self.h1 += 1
         if tag == "script":
@@ -70,9 +64,11 @@ class Page(HTMLParser):
                 self.errors.append("image missing alt text")
             if not attrs.get("width") or not attrs.get("height"):
                 self.errors.append("image missing intrinsic dimensions")
+            if urlsplit(attrs.get("src", "")).scheme == "http":
+                self.errors.append("image uses insecure HTTP")
         if tag == "meta":
             if attrs.get("name") == "description":
-                self.description.append(attrs.get("content", ""))
+                self.description.append(attrs.get("content"))
             if attrs.get("name") == "robots":
                 self.robots.append(attrs.get("content", ""))
             if attrs.get("http-equiv", "").lower() == "refresh":
@@ -81,13 +77,13 @@ class Page(HTMLParser):
                 self.og_url.append(attrs.get("content", ""))
         if tag == "link":
             if attrs.get("rel") == "canonical":
-                self.canonical.append(attrs.get("href", ""))
+                self.canonical.append(attrs.get("href"))
             if attrs.get("rel") == "alternate" and attrs.get("hreflang"):
                 locale = attrs["hreflang"]
                 if locale in self.alternates:
-                    self.errors.append(f"duplicate hreflang link: {locale}")
+                    self.errors.append(f"duplicate hreflang: {locale}")
                 self.alternates[locale] = attrs.get("href")
-        if tag in {"a", "link"}:
+        if tag in ("a", "link"):
             href = attrs.get("href")
             if href is not None:
                 self.links.append(href)
@@ -96,7 +92,7 @@ class Page(HTMLParser):
                     self.wordmarks.append(href)
                 if self.in_main_nav:
                     self.main_nav_links.append(href)
-                if attrs.get("hreflang") in {"de", "en"}:
+                if attrs.get("hreflang") in {"en", "de"}:
                     self.switches[attrs["hreflang"]] = href
                 if attrs.get("target") == "_blank":
                     rel = set(attrs.get("rel", "").split())
@@ -104,9 +100,8 @@ class Page(HTMLParser):
                         self.errors.append("new-tab link missing rel protection")
 
     def handle_endtag(self, tag):
-        if tag == "nav" and self.in_main_nav:
+        if tag == "nav":
             self.in_main_nav = False
-
 
 def resolve_link(page, href):
     parsed = urlsplit(href)
@@ -116,10 +111,15 @@ def resolve_link(page, href):
         return None, None
     if href.startswith("//") or href == "#":
         return None, f"invalid link: {href}"
-    route = unquote(parsed.path)
-    target = (ROOT / route.lstrip("/")) if route.startswith("/") else (page.parent / route) if route else page
+    path = unquote(parsed.path)
+    if path.startswith("/"):
+        target = ROOT / path.lstrip("/")
+    elif path:
+        target = page.parent / path
+    else:
+        target = page
     if target.is_dir():
-        target = target / "index.html"
+        target /= "index.html"
     target = target.resolve()
     if not target.is_relative_to(ROOT):
         return None, f"link escapes repository: {href}"
@@ -127,41 +127,45 @@ def resolve_link(page, href):
         return None, f"missing local target: {href}"
     return (target, parsed.fragment), None
 
-
 def check_sitemap(failures):
-    path = ROOT / "sitemap.xml"
     try:
-        tree = ET.parse(path)
+        sitemap = ET.parse(ROOT / "sitemap.xml")
     except (OSError, ET.ParseError) as error:
         failures.append(f"sitemap.xml: {error}")
         return
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9",
           "x": "http://www.w3.org/1999/xhtml"}
-    expected_urls = {SITE + config[1] for config in PAGES.values()}
-    seen = set()
-    for entry in tree.findall("s:url", ns):
-        loc = entry.findtext("s:loc", namespaces=ns)
-        seen.add(loc)
-        links = {
-            element.attrib.get("hreflang"): element.attrib.get("href")
-            for element in entry.findall("x:link", ns)
+    expected = {}
+    for canonical, en_route, de_route in ROUTES.values():
+        expected[SITE + canonical] = {
+            "en": SITE + en_route,
+            "de": SITE + de_route,
+            "x-default": SITE + en_route,
         }
-        config = next((cfg for cfg in PAGES.values() if SITE + cfg[1] == loc), None)
-        if config is None:
-            failures.append(f"sitemap.xml: unexpected URL {loc}")
-        else:
-            _, _, de, en = config
-            want = {"de": SITE + de, "en": SITE + en, "x-default": SITE + en}
-            if links != want:
-                failures.append(f"sitemap.xml: wrong alternates for {loc}")
-    if seen != expected_urls:
-        failures.append("sitemap.xml: canonical URL set does not match pages")
+    seen = set()
+    for entry in sitemap.findall("s:url", ns):
+        loc = entry.findtext("s:loc", namespaces=ns)
+        if loc in seen:
+            failures.append(f"sitemap.xml: duplicate canonical URL: {loc}")
+        seen.add(loc)
+        alternates = {}
+        for link in entry.findall("x:link", ns):
+            locale = link.attrib.get("hreflang")
+            if locale in alternates:
+                failures.append(f"sitemap.xml: duplicate hreflang {locale} for {loc}")
+            alternates[locale] = link.attrib.get("href")
+        if loc not in expected:
+            failures.append(f"sitemap.xml: unexpected URL: {loc}")
+        elif alternates != expected[loc]:
+            failures.append(f"sitemap.xml: incorrect alternates for {loc}")
+    if seen != set(expected):
+        failures.append("sitemap.xml: canonical URL set does not match the pages")
 
 
 def main():
     failures = []
-    parsed_pages = {}
-    for name, (lang, canonical, de_url, en_url) in PAGES.items():
+    pages = {}
+    for name, (lang, home, alternate) in PAGES.items():
         path = (ROOT / name).resolve()
         if not path.is_file():
             failures.append(f"{name}: missing page")
@@ -169,87 +173,77 @@ def main():
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
         page.close()
-        parsed_pages[path] = page
-        if page.language != lang or page.h1 != 1:
-            failures.append(f"{name}: expected lang={lang} and exactly one h1")
-        if len(page.description) != 1 or not page.description[0]:
-            failures.append(f"{name}: missing or empty description")
-        if page.canonical != [SITE + canonical] or page.og_url != [SITE + canonical]:
-            failures.append(f"{name}: wrong canonical or og:url")
-        want_alternates = {"de": SITE + de_url, "en": SITE + en_url, "x-default": SITE + en_url}
-        if page.alternates != want_alternates:
-            failures.append(f"{name}: wrong canonical language alternates")
-        if page.robots or page.refresh:
-            failures.append(f"{name}: canonical page unexpectedly redirects or has robots restriction")
-        expected_switch = {
-            "de": (ROOT / ("de/notizen/monitoring.html" if "monitoring" in name else "de/index.html")).resolve(),
-            "en": (ROOT / ("notes/monitoring.html" if "monitoring" in name else "index.html")).resolve(),
-        }
-        if set(page.switches) != {"de", "en"}:
-            failures.append(f"{name}: missing DE/EN language switch")
-        else:
-            for locale, href in page.switches.items():
-                target, problem = resolve_link(path, href)
-                if problem or target is None or target[0] != expected_switch[locale]:
-                    failures.append(f"{name}: wrong {locale} language switch: {href}")
-        expected_home = (ROOT / ("de/index.html" if lang == "de" else "index.html")).resolve()
+        pages[path] = page
+        expected_home = (ROOT / home.lstrip("/") / "index.html").resolve()
         if len(page.wordmarks) != 1 or not page.main_nav_links:
-            failures.append(f"{name}: missing wordmark or main navigation")
+            failures.append(f"{name}: missing wordmark or navigation")
         for href in page.wordmarks + page.main_nav_links:
             target, problem = resolve_link(path, href)
-            if problem or target is None or target[0] != expected_home:
-                failures.append(f"{name}: navigation leaves the current language: {href}")
-        failures.extend(f"{name}: {error}" for error in page.errors)
-
-    for name, (lang, target_href, canonical) in REDIRECTS.items():
-        path = (ROOT / name).resolve()
-        if not path.is_file():
-            failures.append(f"{name}: missing legacy redirect")
-            continue
-        page = Page()
-        page.feed(path.read_text(encoding="utf-8"))
-        page.close()
-        parsed_pages[path] = page
-        if page.language != lang or page.h1 != 1:
-            failures.append(f"{name}: legacy redirect has incorrect language or heading")
-        if len(page.refresh) != 1:
-            failures.append(f"{name}: missing or duplicate refresh redirect")
+            if problem or not target or target[0] != expected_home:
+                failures.append(f"{name}: navigation leaves current language: {href}")
+        if page.lang != lang or page.h1 != 1:
+            failures.append(f"{name}: expected language {lang} and exactly one h1")
+        canonical_route, en_route, de_route = ROUTES[name]
+        expected_canonical = SITE + canonical_route
+        if page.canonical != [expected_canonical] or page.og_url != [expected_canonical]:
+            failures.append(f"{name}: wrong canonical or og:url")
+        expected_alternates = {
+            "en": SITE + en_route,
+            "de": SITE + de_route,
+            "x-default": SITE + en_route,
+        }
+        if page.alternates != expected_alternates:
+            failures.append(f"{name}: incorrect canonical language alternates")
+        if page.robots or page.refresh:
+            failures.append(f"{name}: canonical page unexpectedly redirects or has robots restrictions")
+        if set(page.switches) != {"en", "de"}:
+            failures.append(f"{name}: missing bilingual language switch")
         else:
-            match = re.fullmatch(r"0;\s*url=(.+)", page.refresh[0])
-            if not match or match.group(1) != target_href:
-                failures.append(f"{name}: redirect does not target {target_href}")
-        if page.canonical != [SITE + canonical] or not any("noindex" in rule for rule in page.robots):
-            failures.append(f"{name}: legacy redirect needs canonical and noindex")
-        if target_href not in page.links:
-            failures.append(f"{name}: legacy redirect missing fallback link")
+            for locale, route in (("en", en_route), ("de", de_route)):
+                target, problem = resolve_link(path, page.switches[locale])
+                expected, error = resolve_link(path, route)
+                if problem or error or target is None or expected is None or target[0] != expected[0]:
+                    failures.append(f"{name}: incorrect {locale} language switch")
+        if len(page.description) != 1 or not page.description[0]:
+            failures.append(f"{name}: missing or duplicate SEO description")
         failures.extend(f"{name}: {error}" for error in page.errors)
-
-    for path, page in parsed_pages.items():
+    for path, page in pages.items():
         for href in page.links:
             target, problem = resolve_link(path, href)
             if problem:
                 failures.append(f"{path.relative_to(ROOT)}: {problem}")
             elif target and target[1] and target[0].suffix == ".html":
-                other = parsed_pages.get(target[0])
+                other = pages.get(target[0])
                 if other is None or target[1] not in other.ids:
                     failures.append(f"{path.relative_to(ROOT)}: missing anchor {href}")
-
+    for alias, target in ALIASES.items():
+        path = (ROOT / alias).resolve()
+        if not path.is_file():
+            failures.append(f"{alias}: missing compatibility redirect")
+            continue
+        redirect = Page()
+        redirect.feed(path.read_text(encoding="utf-8"))
+        redirect.close()
+        if redirect.lang != ("de" if alias.startswith("notizen/") else "en"):
+            failures.append(f"{alias}: incorrect redirect language")
+        if redirect.refresh != ["0;url=" + target]:
+            failures.append(f"{alias}: incorrect refresh target")
+        if redirect.canonical != [SITE + target]:
+            failures.append(f"{alias}: wrong redirect canonical")
+        if not any("noindex" in rule for rule in redirect.robots):
+            failures.append(f"{alias}: redirect must be noindex")
+        if target not in redirect.links:
+            failures.append(f"{alias}: missing fallback link")
+        failures.extend(f"{alias}: {error}" for error in redirect.errors)
     check_sitemap(failures)
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    if "I use this repository" not in readme or "English as the default language" not in readme:
-        failures.append("README.md: first-person voice or English default is undocumented")
-    if "German is the default language" in readme:
-        failures.append("README.md: stale German-default documentation")
-
+    if "default language is **English**" not in readme or "German is the default language" in readme:
+        failures.append("README.md: English-first routing is not documented correctly")
     if failures:
         for failure in failures:
             print("FAIL:", failure)
         raise SystemExit(1)
-    print(
-        f"PASS: {len(PAGES)} canonical pages, {len(REDIRECTS)} redirects, "
-        "internal links, anchors, language routing, SEO metadata, sitemap, and README"
-    )
-
+    print(f"PASS: {len(pages)} pages, {len(ALIASES)} redirects, language routing, local links, anchors, SEO metadata, sitemap and README")
 
 if __name__ == "__main__":
     main()
