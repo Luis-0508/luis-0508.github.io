@@ -8,8 +8,8 @@ I write the public-facing content in the first person in both languages. I use E
 
 | Page | English (default) | German |
 | --- | --- | --- |
-| Portfolio | [/](/) | [/de/](/de/) |
-| Monitoring note | [/notes/monitoring.html](/notes/monitoring.html) | [/de/notizen/monitoring.html](/de/notizen/monitoring.html) |
+| Portfolio | [/](https://luis-0508.github.io/) | [/de/](https://luis-0508.github.io/de/) |
+| Monitoring note | [/notes/monitoring.html](https://luis-0508.github.io/notes/monitoring.html) | [/de/notizen/monitoring.html](https://luis-0508.github.io/de/notizen/monitoring.html) |
 
 I keep the former `/en/`, `/en/notes/monitoring.html`, and `/notizen/monitoring.html` addresses as noindex redirects so existing links can still reach the correct content. I use canonical URLs and hreflang links on the four current pages.
 
