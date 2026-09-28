@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#111416">
+<title>Monitoring doesn't start with a dashboard. — Luis</title>
+<meta name="description" content="A running host is not the same thing as a working service. Useful monitoring starts by deciding which signal answers which question.">
+<link rel="canonical" href="https://luis-0508.github.io/en/notes/monitoring.html">
+<link rel="alternate" hreflang="de" href="https://luis-0508.github.io/notizen/monitoring.html">
+<link rel="alternate" hreflang="en" href="https://luis-0508.github.io/en/notes/monitoring.html">
+<link rel="alternate" hreflang="x-default" href="https://luis-0508.github.io/notizen/monitoring.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Monitoring doesn't start with a dashboard.">
+<meta property="og:description" content="A running host is not the same thing as a working service. Useful monitoring starts by deciding which signal answers which question.">
+<meta property="og:url" content="https://luis-0508.github.io/en/notes/monitoring.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="shell header-inner">
+<a class="wordmark" href="../index.html" aria-label="Luis — home">luis<span>.</span></a>
+<nav class="site-nav" aria-label="Main navigation"><a href="../index.html#about">About</a><a href="../index.html#projekte">Projects</a><a href="../index.html#homelab">Homelab</a><a href="../index.html#notizen">Notes</a><a href="../index.html#kontakt">Contact</a></nav>
+<nav class="language-nav" aria-label="Choose language"><a href="../../notizen/monitoring.html" hreflang="de" lang="de">DE</a><span aria-hidden="true">/</span><a href="./monitoring.html" hreflang="en" lang="en" aria-current="page">EN</a></nav>
+</div></header>
+<main id="main" class="article-main"><article class="shell article-shell">
+<a class="article-back text-link" href="../index.html#notizen">← Back to the notes</a>
+<header class="article-header"><p class="eyebrow">TECHNICAL NOTE / MONITORING</p><h1>Monitoring doesn't start with a dashboard.</h1><p class="article-lead">A running host is not the same thing as a working service. Useful monitoring starts by deciding which signal answers which question.</p></header>
+<div class="article-body"><section><h2>Three different questions</h2><p>Is the service reachable? An HTTP check against the actual application answers a different question from a ping to its host. Even an open port doesn't prove that an application can do its job.</p><p>How is the system behaving? CPU, memory, storage usage, and error rates help identify changes. Without a baseline and context, however, they're often just numbers.</p><p>What happened? Logs and events provide clues when a check fails. They're part of diagnosis; they don't replace a clear signal of whether the service is usable.</p></section>
+<section><h2>Check the service before diagnosing the cause</h2><p>For example, a host responds to ping, but the web application returns an error. A host-only check stays green. Checking the application's endpoint reveals the problem its users actually see.</p><p>I separate availability from root-cause diagnosis. Uptime Kuma works well for targeted availability checks; Zabbix can add system state and metrics. What matters is what gets checked, not which tool has the better-looking dashboard.</p></section>
+<section><h2>An alert should lead to an action</h2><p>Before adding a notification, I want three questions answered: What does this signal mean? When does it genuinely matter? What can I investigate or do when it fires?</p><p>Without those answers, monitoring quickly becomes a stream of notifications no one reads. I'd rather have a small set of trustworthy checks than a dashboard full of numbers without a purpose.</p></section></div>
+<div class="article-end"><a class="text-link" href="../index.html#notizen">← Back to the notes</a></div>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><span>© Luis</span><span>Luis's personal website. No tracking and no external fonts.</span><a href="#top" aria-label="Back to top">↑</a></div></footer>
+</body>
+</html>
