@@ -23,6 +23,8 @@ jobs:
           retention-days: 7
           path: |
             index.html
+            de/
+            notes/
             en/
             notizen/
             assets/
