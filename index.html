@@ -36,7 +36,7 @@
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="stylesheet" href="/assets/styles.css" />
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="shell header-inner">
@@ -57,6 +57,23 @@
     </header>
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
+        <figure class="workspace">
+          <img
+            src="/assets/workspace.webp"
+            srcset="
+              /assets/workspace-small.webp  768w,
+              /assets/workspace.webp       1536w
+            "
+            sizes="(max-width: 700px) 100vw, 75vw"
+            width="1536"
+            height="1024"
+            alt="I use an AI-generated workspace illustration here."
+            fetchpriority="high"
+          />
+          <figcaption>
+            I use an AI-generated workspace illustration here.
+          </figcaption>
+        </figure>
         <div class="hero-copy">
           <p class="kicker">
             <span class="kicker-line" aria-hidden="true"></span>SYSTEMS /
@@ -64,8 +81,8 @@
           </p>
           <h1 id="hero-title">I like knowing<br />how things <em>work.</em></h1>
           <p class="hero-lead">
-            I'm Luis. I work in IT administration, build software and document
-            what I learn along the way.
+            I'm Luis. I work in IT administration and infrastructure, build
+            software and document what I learn along the way.
           </p>
           <p class="hero-detail">
             I'm most interested in the work that comes after the first setup:
@@ -81,23 +98,22 @@
           </div>
         </div>
         <aside class="hero-margin">
-          <figure class="portrait">
-            <img
-              src="https://avatars.githubusercontent.com/u/43929895?v=4&amp;s=384"
-              width="192"
-              height="192"
-              alt="My GitHub avatar"
-              decoding="async"
-              fetchpriority="high"
-            />
-            <figcaption>Luis <span> / My personal journal</span></figcaption>
-          </figure>
-          <p>
-            I work with Linux and Windows. Here, I keep track of what I build,
-            what I run and what I learn.
-          </p>
-          <a class="inline-link" href="/#about"
-            >A little about me <span aria-hidden="true">↘</span></a
+          <a class="profile-link" href="/#about"
+            ><figure class="portrait">
+              <span class="avatar"
+                ><span aria-hidden="true">L</span
+                ><img
+                  src="/assets/avatar.jpg"
+                  width="80"
+                  height="80"
+                  alt="My GitHub avatar"
+                  decoding="async"
+              /></span>
+              <figcaption>
+                Luis<span>IT Administration</span
+                ><span>Software · Homelab</span>
+              </figcaption>
+            </figure></a
           >
         </aside>
       </section>
@@ -107,53 +123,42 @@
         aria-labelledby="work-title"
       >
         <div class="shell">
-          <div class="section-intro">
-            <p class="kicker">01 / SELECTED WORK</p>
-            <div>
-              <h2 id="work-title">My projects, in progress.</h2>
-              <p>
-                I build tools around real problems. These are four projects I
-                keep returning to, from networks and mobile software to smaller
-                utilities.
-              </p>
-            </div>
+          <div class="work-heading">
+            <h2 id="work-title" class="kicker">MY SELECTED WORK</h2>
+            <a
+              class="inline-link"
+              href="https://github.com/Luis-0508?tab=repositories"
+              >All my repositories <span aria-hidden="true">→</span></a
+            >
           </div>
           <div class="project-features">
             <article class="project-story nerve-story">
-              <div class="project-title">
-                <span class="kicker">01 / MY NETWORK PROJECT</span>
-                <h3>NERVE<span aria-hidden="true">.</span></h3>
-                <p>I start with discovery.</p>
+              <div class="project-art nerve-art" aria-hidden="true">
+                <span>N</span>
               </div>
               <div class="story-copy">
-                <p class="story-type">NETWORKING / PRIVATE PROJECT</p>
+                <h3>NERVE</h3>
                 <p>
-                  With NERVE, I'm building a self-hosted platform for device
-                  inventory and network discovery. Right now, I focus on
-                  discovery, the data model and reliable operation; full
-                  topology features are still in progress.
+                  I'm building my self-hosted platform for network discovery and
+                  device inventory. Full topology is still in progress.
                 </p>
-                <p class="project-tech">Go · Next.js · PostgreSQL</p>
-                <p class="private-note">Private repository</p>
+                <p class="project-tech">NETWORK DISCOVERY / INVENTORY</p>
+                <p class="private-note">My private project</p>
               </div>
             </article>
             <article class="project-story cykla-story">
-              <div class="project-title">
-                <span class="kicker">02 / MY MOBILE APP</span>
-                <h3>cykla<span aria-hidden="true">.</span></h3>
-                <p>I keep personal data local.</p>
+              <div class="project-art cykla-art" aria-hidden="true">
+                <span>c.</span>
               </div>
               <div class="story-copy">
-                <p class="story-type">MOBILE SOFTWARE / PRIVATE PROJECT</p>
+                <h3>CYKLA</h3>
                 <p>
-                  With Cykla, I'm developing an offline-first cycle tracking app
-                  for iOS and Android. I keep entries on the device and
-                  distinguish recorded data from calculated predictions. I'm
-                  interested in making the experience straightforward without
-                  obscuring that difference.
+                  I'm building my offline-first cycle tracking app for iOS and
+                  Android. Entries stay local; I keep recorded data distinct
+                  from calculated predictions.
                 </p>
-                <p class="project-tech">React Native · Expo · SQLite</p>
-                <p class="private-note">Private repository</p>
+                <p class="project-tech">OFFLINE FIRST / iOS + ANDROID</p>
+                <p class="private-note">My private project</p>
               </div>
             </article>
           </div>
@@ -339,7 +344,7 @@
         <a class="footer-wordmark" href="/">luis<span>.</span></a>
         <p>
           I build this site with HTML &amp; CSS. No analytics, no external
-          fonts. My avatar loads from GitHub.
+          fonts. I host my GitHub avatar locally.
         </p>
         <a class="back-top" href="#top" aria-label="Back to top">↑</a>
       </div>

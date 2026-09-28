@@ -36,7 +36,7 @@
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="stylesheet" href="/assets/styles.css" />
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
     <header class="site-header">
       <div class="shell header-inner">
@@ -57,6 +57,23 @@
     </header>
     <main id="main">
       <section class="hero shell" aria-labelledby="hero-title">
+        <figure class="workspace">
+          <img
+            src="/assets/workspace.webp"
+            srcset="
+              /assets/workspace-small.webp  768w,
+              /assets/workspace.webp       1536w
+            "
+            sizes="(max-width: 700px) 100vw, 75vw"
+            width="1536"
+            height="1024"
+            alt="Ich nutze hier eine KI-generierte Workspace-Illustration."
+            fetchpriority="high"
+          />
+          <figcaption>
+            Ich nutze hier eine KI-generierte Workspace-Illustration.
+          </figcaption>
+        </figure>
         <div class="hero-copy">
           <p class="kicker">
             <span class="kicker-line" aria-hidden="true"></span>SYSTEME /
@@ -66,8 +83,8 @@
             Ich will verstehen,<br />wie Dinge <em>funktionieren.</em>
           </h1>
           <p class="hero-lead">
-            Ich bin Luis. Ich arbeite in der IT-Administration, entwickle
-            Software und dokumentiere, was ich dabei lerne.
+            Ich bin Luis. Ich arbeite mit IT-Administration und Infrastruktur,
+            entwickle Software und dokumentiere, was ich dabei lerne.
           </p>
           <p class="hero-detail">
             Mich interessiert besonders, was nach der ersten Einrichtung
@@ -83,25 +100,22 @@
           </div>
         </div>
         <aside class="hero-margin">
-          <figure class="portrait">
-            <img
-              src="https://avatars.githubusercontent.com/u/43929895?v=4&amp;s=384"
-              width="192"
-              height="192"
-              alt="Mein GitHub-Profilbild"
-              decoding="async"
-              fetchpriority="high"
-            />
-            <figcaption>
-              Luis <span> / Mein persönliches Journal</span>
-            </figcaption>
-          </figure>
-          <p>
-            Ich arbeite mit Linux und Windows. Hier halte ich fest, was ich
-            entwickle, betreibe und dabei lerne.
-          </p>
-          <a class="inline-link" href="/de/#about"
-            >Mehr über mich <span aria-hidden="true">↘</span></a
+          <a class="profile-link" href="/de/#about"
+            ><figure class="portrait">
+              <span class="avatar"
+                ><span aria-hidden="true">L</span
+                ><img
+                  src="/assets/avatar.jpg"
+                  width="80"
+                  height="80"
+                  alt="Mein GitHub-Profilbild"
+                  decoding="async"
+              /></span>
+              <figcaption>
+                Luis<span>IT Administration</span
+                ><span>Software · Homelab</span>
+              </figcaption>
+            </figure></a
           >
         </aside>
       </section>
@@ -111,53 +125,43 @@
         aria-labelledby="work-title"
       >
         <div class="shell">
-          <div class="section-intro">
-            <p class="kicker">01 / AUSGEWÄHLTE PROJEKTE</p>
-            <div>
-              <h2 id="work-title">Meine Projekte nehmen Form an.</h2>
-              <p>
-                Ich entwickle Werkzeuge für konkrete Probleme. An diesen vier
-                Projekten arbeite ich immer wieder – von Netzwerken und mobilen
-                Apps bis zu kleinen Hilfsmitteln.
-              </p>
-            </div>
+          <div class="work-heading">
+            <h2 id="work-title" class="kicker">MEINE AUSGEWÄHLTEN PROJEKTE</h2>
+            <a
+              class="inline-link"
+              href="https://github.com/Luis-0508?tab=repositories"
+              >Meine Repositories <span aria-hidden="true">→</span></a
+            >
           </div>
           <div class="project-features">
             <article class="project-story nerve-story">
-              <div class="project-title">
-                <span class="kicker">01 / MEIN NETZWERKPROJEKT</span>
-                <h3>NERVE<span aria-hidden="true">.</span></h3>
-                <p>Ich beginne mit Discovery.</p>
+              <div class="project-art nerve-art" aria-hidden="true">
+                <span>N</span>
               </div>
               <div class="story-copy">
-                <p class="story-type">NETZWERK / PRIVATES PROJEKT</p>
+                <h3>NERVE</h3>
                 <p>
-                  Mit NERVE entwickle ich eine selbst gehostete Plattform für
-                  Geräteinventar und Netzwerkerkennung. Zurzeit konzentriere ich
-                  mich auf Discovery, Datenmodell und zuverlässigen Betrieb; an
-                  der vollständigen Topologie arbeite ich noch.
+                  Ich entwickle meine selbst gehostete Plattform für
+                  Netzwerkerkennung und Geräteinventar. Die vollständige
+                  Topologie ist noch in Arbeit.
                 </p>
-                <p class="project-tech">Go · Next.js · PostgreSQL</p>
-                <p class="private-note">Privates Repository</p>
+                <p class="project-tech">NETWORK DISCOVERY / INVENTORY</p>
+                <p class="private-note">Mein privates Projekt</p>
               </div>
             </article>
             <article class="project-story cykla-story">
-              <div class="project-title">
-                <span class="kicker">02 / MEINE MOBILE APP</span>
-                <h3>cykla<span aria-hidden="true">.</span></h3>
-                <p>Ich halte persönliche Daten lokal.</p>
+              <div class="project-art cykla-art" aria-hidden="true">
+                <span>c.</span>
               </div>
               <div class="story-copy">
-                <p class="story-type">MOBILE APP / PRIVATES PROJEKT</p>
+                <h3>CYKLA</h3>
                 <p>
-                  Mit Cykla entwickle ich eine Offline-first-App zur
-                  Zyklusdokumentation für iOS und Android. Ich halte Einträge
-                  auf dem Gerät und trenne erfasste Daten von berechneten
-                  Vorhersagen. Mir ist wichtig, dass diese Unterscheidung in der
-                  Bedienung nachvollziehbar bleibt.
+                  Ich entwickle meine Offline-first-App zur Zykluserfassung für
+                  iOS und Android. Einträge bleiben lokal; erfasste Daten und
+                  berechnete Prognosen trenne ich klar.
                 </p>
-                <p class="project-tech">React Native · Expo · SQLite</p>
-                <p class="private-note">Privates Repository</p>
+                <p class="project-tech">OFFLINE FIRST / iOS + ANDROID</p>
+                <p class="private-note">Mein privates Projekt</p>
               </div>
             </article>
           </div>
@@ -349,7 +353,7 @@
         <a class="footer-wordmark" href="/de/">luis<span>.</span></a>
         <p>
           Ich baue diese Seite mit HTML &amp; CSS. Ohne Analytics oder externe
-          Schriftarten. Mein Profilbild lade ich von GitHub.
+          Schriftarten. Mein GitHub-Profilbild hoste ich lokal.
         </p>
         <a class="back-top" href="#top" aria-label="Nach oben">↑</a>
       </div>
