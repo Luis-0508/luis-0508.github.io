@@ -24,9 +24,19 @@ class Page(HTMLParser):
         self.switches = set()
         self.canonical = 0
         self.description = 0
+        self.wordmarks = []
+        self.main_nav_links = []
+        self.in_main_nav = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "nav" and "site-nav" in attrs.get("class", "").split():
+            self.in_main_nav = True
+        if tag == "a":
+            if "wordmark" in attrs.get("class", "").split():
+                self.wordmarks.append(attrs.get("href"))
+            if self.in_main_nav:
+                self.main_nav_links.append(attrs.get("href"))
         if tag == "html":
             self.language = attrs.get("lang")
         if tag == "h1":
@@ -57,6 +67,10 @@ class Page(HTMLParser):
                 rel = set(attrs.get("rel", "").split())
                 if not {"noopener", "noreferrer"}.issubset(rel):
                     self.errors.append("new-tab link missing rel protection")
+
+    def handle_endtag(self, tag):
+        if tag == "nav" and self.in_main_nav:
+            self.in_main_nav = False
 
 
 def resolve_link(page, href):
@@ -96,6 +110,13 @@ def main():
         page.feed(path.read_text(encoding="utf-8"))
         page.close()
         pages[path] = page
+        expected_home = (ROOT / ("en/index.html" if lang == "en" else "index.html")).resolve()
+        if len(page.wordmarks) != 1 or not page.main_nav_links:
+            failures.append(f"{name}: missing wordmark or main navigation")
+        for href in page.wordmarks + page.main_nav_links:
+            target, problem = resolve_link(path, href)
+            if problem or target is None or target[0] != expected_home:
+                failures.append(f"{name}: navigation changes language or has invalid target: {href}")
         if page.language != lang:
             failures.append(f"{name}: expected language {lang}, got {page.language}")
         if page.h1 != 1:
