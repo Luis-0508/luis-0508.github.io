@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#171613"/><text x="10" y="46" fill="#eee7db" font-family="Georgia,serif" font-size="47" font-weight="bold">l</text><circle cx="45" cy="43" r="5" fill="#c58b61"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#080f13" />
+  <text
+    x="10"
+    y="47"
+    fill="#f3f5f7"
+    font-family="Arial,sans-serif"
+    font-size="45"
+    font-weight="bold"
+  >
+    L
+  </text>
+  <circle cx="49" cy="43" r="5" fill="#38c4f1" />
+</svg>

@@ -1,8 +1,8 @@
-# Luis — personal journal
+# Luis — personal IT portfolio
 
 I use this static website to introduce my work in systems administration, share my software projects and document what I learn in my homelab.
 
-The default language is **English** at `/`; the full German version is at `/de/`. I designed the site as a restrained, warm editorial journal rather than a software product landing page. Everything is plain HTML and CSS. I don't use a client-side framework, analytics or external font services.
+The default language is **English** at `/`; the full German version is at `/de/`. I designed the site as a dark personal IT portfolio with restrained cyan accents and sans-serif typography. Everything is plain HTML and CSS. I don't use a client-side framework, analytics or external font services.
 
 ## Pages and compatibility
 
@@ -15,15 +15,15 @@ I retain HTML redirects for `/en/`, `/en/notes/monitoring.html` and `/notizen/mo
 
 ## Design and image sources
 
-I use a working-notebook concept: warm olive charcoal, cream paper and copper, with system serif headlines, quiet sans-serif introductions and monospace annotations. I give NERVE a broad typographic treatment and CYKLA an inset, softer one. These are project titles, not screenshots or product interfaces. My journal has a paper-toned index and a narrow serif reading column. I describe my homelab through actual areas of practice; I can add a real photograph or diagram alongside that ledger later.
+I use a charcoal/navy composition with cyan accents, system sans-serif typography and an illustrative workspace image that fades into the page. My five project cards use original CSS/SVG illustrations, not screenshots or product interfaces. I retain my journal and monitoring articles in the same palette with a narrower reading column. My responsive navigation stays visible on mobile without JavaScript. I use native disclosure controls for project background.
 
-I removed both Unsplash photographs and the decorative lab diagram. My only image dependency is my existing GitHub avatar, requested at 384 pixels for a maximum 192 CSS-pixel display:
+- `assets/workspace.webp` and `assets/workspace-small.webp`: original AI-generated illustrative workspace, made with the built-in image generation tool for this redesign. This is not my actual workspace. I label it as an illustration in both languages. No stock photograph or third-party stock license is involved; I make no claim of exclusive copyright in generated imagery. I host both optimized WebP sizes locally.
+- `assets/avatar.jpg`: my actual GitHub profile image, downloaded from `https://avatars.githubusercontent.com/u/43929895?v=4&s=160`. I verified the account ID and avatar URL through GitHub's API. My current avatar is a black code-symbol image, not a photographic portrait. This is my existing profile asset; my name remains visible beside it if the image fails. I host it locally to avoid visitor requests to GitHub.
+- My project visuals are decorative HTML/CSS and inline SVG. They reveal no private interfaces, data, or application features.
 
-- Source: `https://avatars.githubusercontent.com/u/43929895?v=4&s=384`
-- Rights/context: my existing profile asset, retained from the original site; no new stock or third-party licensed imagery is introduced.
-- Hosting: the avatar is served by GitHub, so loading a homepage sends an image request to GitHub. Articles request no external images. The image has explicit dimensions and descriptive alternative text.
+I use no external font CDNs, tracking, client-side JavaScript or build step. All homepage imagery is served from my own site. The workspace image has a responsive source set; article pages load no image assets.
 
-I use no external font CDNs, tracking, client-side JavaScript or build step.
+I record the original image prompt, browser checks and desktop/mobile screenshots in [the design review](docs/review/redesign.md). I reused the existing local images for this redesign; I added no external image services.
 
 ## Local preview
 

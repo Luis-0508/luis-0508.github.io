@@ -1,0 +1,95 @@
+[
+  {
+    "name": "en",
+    "width": 390,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "en",
+    "width": 768,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "en",
+    "width": 1440,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "de",
+    "width": 390,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "de",
+    "width": 768,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "de",
+    "width": 1440,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "article-en",
+    "width": 390,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "article-en",
+    "width": 768,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "article-en",
+    "width": 1440,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "article-de",
+    "width": 390,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "article-de",
+    "width": 768,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "name": "article-de",
+    "width": 1440,
+    "overflow": false,
+    "brokenImages": 0,
+    "errors": []
+  },
+  {
+    "keyboardSkip": "Skip to content"
+  },
+  {
+    "reducedMotion": "auto"
+  },
+  {
+    "projectDetails": true
+  }
+]

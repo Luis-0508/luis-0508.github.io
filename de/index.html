@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#1c1d19" />
-    <title>Luis — Systeme, Software & persönliche Notizen</title>
+    <meta name="theme-color" content="#080f13" />
+    <title>Luis — IT, Infrastruktur & meine eigenen Projekte</title>
     <meta
       name="description"
       content="Ich arbeite in der IT-Administration, entwickle Software und dokumentiere, was ich beim Betrieb meiner Infrastruktur lerne."
@@ -26,7 +26,7 @@
     <meta property="og:locale" content="de_DE" />
     <meta
       property="og:title"
-      content="Luis — Systeme, Software & persönliche Notizen"
+      content="Luis — IT, Infrastruktur & meine eigenen Projekte"
     />
     <meta
       property="og:description"
@@ -36,74 +36,70 @@
     <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
     <link rel="stylesheet" href="/assets/styles.css" />
   </head>
-  <body>
+  <body class="home-page">
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
     <header class="site-header">
       <div class="shell header-inner">
         <a class="wordmark" href="/de/" aria-label="Luis — Startseite"
-          >luis<span>.</span></a
+          >Luis<span>.</span></a
         >
         <nav class="site-nav" aria-label="Hauptnavigation">
-          <a href="/de/#work">Projekte</a><a href="/de/#journal">Journal</a
-          ><a href="/de/#homelab">Homelab</a><a href="/de/#about">Über mich</a
-          ><a href="/de/#contact">Kontakt</a>
+          <a href="/de/#top">Startseite</a><a href="/de/#work">Projekte</a
+          ><a href="/de/#about">Über mich</a><a href="/de/#contact">Kontakt</a>
         </nav>
         <nav class="language-nav" aria-label="Sprache wählen">
-          <a href="/" hreflang="en" lang="en">EN</a
+          <a href="/" lang="en" hreflang="en">EN</a
           ><span aria-hidden="true">/</span
-          ><a href="/de/" hreflang="de" lang="de" aria-current="page">DE</a>
+          ><a href="/de/" lang="de" hreflang="de" aria-current="page">DE</a>
         </nav>
+        <a class="button outline header-cta" href="/de/#work"
+          >Projekte ansehen <span aria-hidden="true">→</span></a
+        >
       </div>
     </header>
     <main id="main">
-      <section class="hero shell" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="kicker">
-            <span class="kicker-line" aria-hidden="true"></span>SYSTEME /
-            SOFTWARE / PERSÖNLICHE NOTIZEN
-          </p>
-          <h1 id="hero-title">
-            Ich will verstehen,<br />wie Dinge <em>funktionieren.</em>
-          </h1>
-          <p class="hero-lead">
-            Ich bin Luis. Ich arbeite in der IT-Administration, entwickle
-            Software und dokumentiere, was ich dabei lerne.
-          </p>
-          <p class="hero-detail">
-            Mich interessiert besonders, was nach der ersten Einrichtung
-            passiert: Systeme am Laufen halten, Fehler verstehen und Lösungen
-            langfristig verbessern.
-          </p>
-          <div class="hero-actions">
-            <a class="primary-link" href="#work"
-              >Meine Projekte ansehen<span aria-hidden="true">↗</span></a
-            ><a class="secondary-link" href="#journal"
-              >Mein Journal lesen<span aria-hidden="true">↗</span></a
-            >
+      <section class="hero" aria-labelledby="hero-title">
+        <figure class="workspace">
+          <img
+            src="/assets/workspace.webp"
+            srcset="
+              /assets/workspace-small.webp  768w,
+              /assets/workspace.webp       1536w
+            "
+            sizes="(max-width: 650px) 100vw, 70vw"
+            width="1536"
+            height="1024"
+            alt="Ein illustrierter Schreibtisch mit Laptop, Pflanzen und einem Bergbild."
+            fetchpriority="high"
+          />
+          <figcaption>
+            Ich nutze eine KI-generierte Arbeitsplatzillustration.
+          </figcaption>
+        </figure>
+        <div class="shell hero-inner">
+          <div class="hero-copy">
+            <p class="kicker">HALLO, ICH BIN</p>
+            <h1 id="hero-title">Luis<span>.</span></h1>
+            <p class="hero-lead">IT, Infrastruktur und eigene Projekte.</p>
+            <p class="hero-detail">
+              Ich beschäftige mich mit IT, betreibe ein Homelab und entwickle
+              eigene Projekte. Mich interessieren Infrastruktur, Automatisierung
+              und Web-Technologien — und ihr Zusammenspiel.
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#work"
+                >Projekte ansehen <span aria-hidden="true">→</span></a
+              ><a class="button outline" href="#contact"
+                >Kontakt <span aria-hidden="true">↗</span></a
+              >
+            </div>
+            <ul class="hero-interests">
+              <li>Eigene Projekte</li>
+              <li>Open Source</li>
+              <li>Lernen & Ausprobieren</li>
+            </ul>
           </div>
         </div>
-        <aside class="hero-margin">
-          <figure class="portrait">
-            <img
-              src="https://avatars.githubusercontent.com/u/43929895?v=4&amp;s=384"
-              width="192"
-              height="192"
-              alt="Mein GitHub-Profilbild"
-              decoding="async"
-              fetchpriority="high"
-            />
-            <figcaption>
-              Luis <span> / Mein persönliches Journal</span>
-            </figcaption>
-          </figure>
-          <p>
-            Ich arbeite mit Linux und Windows. Hier halte ich fest, was ich
-            entwickle, betreibe und dabei lerne.
-          </p>
-          <a class="inline-link" href="/de/#about"
-            >Mehr über mich <span aria-hidden="true">↘</span></a
-          >
-        </aside>
       </section>
       <section
         class="section work-section"
@@ -111,212 +107,271 @@
         aria-labelledby="work-title"
       >
         <div class="shell">
-          <div class="section-intro">
-            <p class="kicker">01 / AUSGEWÄHLTE PROJEKTE</p>
+          <div class="section-heading">
             <div>
-              <h2 id="work-title">Meine Projekte nehmen Form an.</h2>
-              <p>
-                Ich entwickle Werkzeuge für konkrete Probleme. An diesen vier
-                Projekten arbeite ich immer wieder – von Netzwerken und mobilen
-                Apps bis zu kleinen Hilfsmitteln.
-              </p>
+              <h2 id="work-title">Ausgewählte Arbeiten</h2>
+              <p>Eine Auswahl meiner Projekte und technischen Schwerpunkte.</p>
             </div>
+            <a
+              class="inline-link"
+              href="https://github.com/Luis-0508?tab=repositories"
+              >Meine öffentlichen Repositories
+              <span aria-hidden="true">→</span></a
+            >
           </div>
-          <div class="project-features">
-            <article class="project-story nerve-story">
-              <div class="project-title">
-                <span class="kicker">01 / MEIN NETZWERKPROJEKT</span>
-                <h3>NERVE<span aria-hidden="true">.</span></h3>
-                <p>Ich beginne mit Discovery.</p>
+          <div class="project-grid">
+            <article class="project-card">
+              <div class="project-art rack-art" aria-hidden="true">
+                <div class="rack-unit"><i></i><i></i><i></i></div>
               </div>
-              <div class="story-copy">
-                <p class="story-type">NETZWERK / PRIVATES PROJEKT</p>
+              <div class="card-copy">
+                <h3>Homelab & Infrastruktur</h3>
                 <p>
-                  Mit NERVE entwickle ich eine selbst gehostete Plattform für
-                  Geräteinventar und Netzwerkerkennung. Zurzeit konzentriere ich
-                  mich auf Discovery, Datenmodell und zuverlässigen Betrieb; an
-                  der vollständigen Topologie arbeite ich noch.
+                  In meinem Homelab beschäftige ich mich mit Virtualisierung,
+                  Netzwerken und Monitoring.
                 </p>
-                <p class="project-tech">Go · Next.js · PostgreSQL</p>
-                <p class="private-note">Privates Repository</p>
-              </div>
-            </article>
-            <article class="project-story cykla-story">
-              <div class="project-title">
-                <span class="kicker">02 / MEINE MOBILE APP</span>
-                <h3>cykla<span aria-hidden="true">.</span></h3>
-                <p>Ich halte persönliche Daten lokal.</p>
-              </div>
-              <div class="story-copy">
-                <p class="story-type">MOBILE APP / PRIVATES PROJEKT</p>
-                <p>
-                  Mit Cykla entwickle ich eine Offline-first-App zur
-                  Zyklusdokumentation für iOS und Android. Ich halte Einträge
-                  auf dem Gerät und trenne erfasste Daten von berechneten
-                  Vorhersagen. Mir ist wichtig, dass diese Unterscheidung in der
-                  Bedienung nachvollziehbar bleibt.
-                </p>
-                <p class="project-tech">React Native · Expo · SQLite</p>
-                <p class="private-note">Privates Repository</p>
-              </div>
-            </article>
-          </div>
-          <div class="more-work">
-            <p class="kicker">WEITERE ARBEITEN</p>
-            <div class="more-work-list">
-              <article class="work-row">
-                <div>
-                  <p class="story-type">POWERSHELL / OPEN SOURCE</p>
-                  <h3>sysadmin-scripts</h3>
-                  <p>
-                    Ich sammle praktische Skripte für Windows-Administration und
-                    Fehlersuche, damit ich sie prüfen, verbessern und
-                    wiederverwenden kann.
-                  </p>
-                </div>
-                <a
-                  class="inline-link"
-                  href="https://github.com/Luis-0508/sysadmin-scripts"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Repository ansehen<span aria-hidden="true">↗</span></a
+                <ul class="tags">
+                  <li>Proxmox</li>
+                  <li>Netzwerke</li>
+                  <li>Monitoring</li>
+                </ul>
+                <a class="card-link" href="#homelab"
+                  >Mein Homelab entdecken<span aria-hidden="true"> →</span></a
                 >
-              </article>
-              <article class="work-row">
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-art cloud-art" aria-hidden="true">
+                <svg viewBox="0 0 140 60">
+                  <circle cx="70" cy="30" r="22" />
+                  <circle cx="28" cy="30" r="14" />
+                  <circle cx="112" cy="30" r="14" />
+                  <path d="M42 30h6m44 0h6" />
+                </svg>
+              </div>
+              <div class="card-copy">
+                <h3>Nextcloud-Plattform</h3>
+                <p>
+                  Mit Nextcloud beschäftige ich mich mit selbst gehosteter
+                  Dateiablage und Zusammenarbeit.
+                </p>
+                <ul class="tags">
+                  <li>Nextcloud</li>
+                  <li>Self-Hosting</li>
+                  <li>Linux</li>
+                </ul>
+                <a class="card-link" href="#nextcloud"
+                  >Mein Ansatz<span aria-hidden="true"> →</span></a
+                >
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-art nerve-art" aria-hidden="true">
+                <strong>NERVE<span>↗</span></strong>
+              </div>
+              <div class="card-copy">
+                <h3>NERVE</h3>
+                <p>
+                  Ich entwickle mein Projekt zur Netzwerkvisualisierung und
+                  -verwaltung. Die vollständige Topologie ist noch in Arbeit.
+                </p>
+                <ul class="tags">
+                  <li>Netzwerke</li>
+                  <li>Inventar</li>
+                  <li>Privates Projekt</li>
+                </ul>
+                <a class="card-link" href="#nerve"
+                  >Über mein Projekt<span aria-hidden="true"> →</span></a
+                >
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-art cykla-art" aria-hidden="true">
+                <span class="cycle-ring"></span><strong>CYKLA</strong>
+              </div>
+              <div class="card-copy">
+                <h3>CYKLA</h3>
+                <p>
+                  Ich entwickle mit Expo meine Offline-First-App zur
+                  Zykluserfassung für iOS und Android.
+                </p>
+                <ul class="tags">
+                  <li>Expo</li>
+                  <li>iOS / Android</li>
+                  <li>Privates Projekt</li>
+                </ul>
+                <a class="card-link" href="#cykla"
+                  >Über mein Projekt<span aria-hidden="true"> →</span></a
+                >
+              </div>
+            </article>
+            <article class="project-card">
+              <div class="project-art code-art" aria-hidden="true">
+                <strong>{<span> / </span>}</strong>
+              </div>
+              <div class="card-copy">
+                <h3>Automatisierung & Scripting</h3>
+                <p>
+                  Ich sammle wiederverwendbare PowerShell-Skripte für
+                  Windows-Administration und Fehlersuche.
+                </p>
+                <ul class="tags">
+                  <li>PowerShell</li>
+                  <li>Windows</li>
+                  <li>Open Source</li>
+                </ul>
+                <a
+                  class="card-link"
+                  href="https://github.com/Luis-0508/sysadmin-scripts"
+                  >Repository ansehen<span aria-hidden="true"> →</span></a
+                >
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="shell about-layout">
+          <figure class="profile-visual">
+            <img
+              src="/assets/avatar.jpg"
+              width="160"
+              height="160"
+              alt="Mein GitHub-Avatar: ein Code-Symbol"
+              loading="lazy"
+            />
+            <figcaption>Luis<span>Mein GitHub-Profilbild</span></figcaption>
+          </figure>
+          <div class="about-copy">
+            <h2 id="about-title">Über mich</h2>
+            <p>
+              Ich bin Luis. Nach meiner Ausbildung zum Fachinformatiker für
+              Systemintegration arbeite ich heute in der IT-Administration und
+              Digitalisierung.
+            </p>
+            <p>
+              Mich fasziniert, wie Technologien zusammenspielen. In meinem
+              Homelab und mit eigenen Anwendungen lerne ich, indem ich Dinge
+              entwickle, betreibe und verbessere.
+            </p>
+            <a class="button outline" href="https://github.com/Luis-0508"
+              >Mein GitHub-Profil <span aria-hidden="true">→</span></a
+            >
+          </div>
+          <div class="skills">
+            <h2>Skills / Fokus</h2>
+            <p>Die Technologien und Themen, mit denen ich arbeite.</p>
+            <div class="skills-grid">
+              <div class="skill">
+                <span class="skill-icon" aria-hidden="true">⌘</span>
                 <div>
-                  <p class="story-type">WEB-APP / OPEN SOURCE</p>
-                  <h3>pizza-order-tool</h3>
-                  <p>
-                    Ich habe eine mehrsprachige Anwendung entwickelt, mit der
-                    ich Gruppenbestellungen an einem Ort sammle, bearbeitbar
-                    halte und übersichtlich zusammenfasse.
-                  </p>
+                  <h3>Linux</h3>
+                  <p>Ich arbeite mit Servern und selbst gehosteten Diensten.</p>
                 </div>
-                <div class="work-row-links">
-                  <a
-                    class="inline-link"
-                    href="https://github.com/Luis-0508/pizza-order-tool"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Repository ansehen<span aria-hidden="true">↗</span></a
-                  ><a
-                    class="inline-link"
-                    href="https://luis-0508.github.io/pizza-order-tool/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live-Demo<span aria-hidden="true">↗</span></a
-                  >
+              </div>
+              <div class="skill">
+                <span class="skill-icon" aria-hidden="true">◎</span>
+                <div>
+                  <h3>Netzwerke</h3>
+                  <p>Ich arbeite mit DNS, Reverse Proxies und WireGuard.</p>
                 </div>
-              </article>
+              </div>
+              <div class="skill">
+                <span class="skill-icon" aria-hidden="true">▤</span>
+                <div>
+                  <h3>Homelab</h3>
+                  <p>Ich teste mit Proxmox, Containern und Monitoring.</p>
+                </div>
+              </div>
+              <div class="skill">
+                <span class="skill-icon" aria-hidden="true">↗</span>
+                <div>
+                  <h3>Automatisierung</h3>
+                  <p>Ich vereinfache wiederkehrende Aufgaben mit PowerShell.</p>
+                </div>
+              </div>
+              <div class="skill">
+                <span class="skill-icon" aria-hidden="true">〈〉</span>
+                <div>
+                  <h3>Webentwicklung</h3>
+                  <p>Ich entwickle eigene Websites und Anwendungen.</p>
+                </div>
+              </div>
+              <div class="skill">
+                <span class="skill-icon" aria-hidden="true">◇</span>
+                <div>
+                  <h3>Tools</h3>
+                  <p>Ich nutze Git und Docker Compose in meinen Projekten.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
       <section
-        class="section journal-section"
+        class="section notebook-section"
         id="journal"
         aria-labelledby="journal-title"
       >
-        <div class="shell">
-          <div class="section-intro journal-intro">
-            <p class="kicker">02 / DAS JOURNAL</p>
-            <div>
-              <h2 id="journal-title">Ich halte fest, was ich lerne.</h2>
-              <p>
-                Ich schreibe über Entscheidungen, Probleme und den Betrieb von
-                Systemen. Eine konkrete Fehleranalyse ist mir lieber als die
-                nächste Liste allgemeiner Best Practices.
-              </p>
-            </div>
-          </div>
-          <article class="journal-entry">
-            <div class="entry-label">
-              Aus meinem<br /><em>Betriebsalltag.</em>
-            </div>
-            <div>
-              <p class="story-type">BETRIEB / MONITORING</p>
-              <h3>
-                <a href="/de/notizen/monitoring.html"
-                  >So gehe ich beim Monitoring vor.</a
-                >
-              </h3>
-              <p>
-                Warum ich über eine grüne Erreichbarkeitsprüfung hinausblicke,
-                Signale bewusst auswähle und mit Alarmen tatsächlich etwas
-                anfangen möchte.
-              </p>
-            </div>
-            <a class="inline-link" href="/de/notizen/monitoring.html"
-              >Notiz lesen<span aria-hidden="true">↗</span></a
-            >
-          </article>
-        </div>
-      </section>
-      <section
-        class="section lab-section"
-        id="homelab"
-        aria-labelledby="lab-title"
-      >
-        <div class="shell lab-layout">
-          <div class="lab-copy">
-            <p class="kicker">03 / HOMELAB</p>
-            <h2 id="lab-title">Ich lerne weiter.<br />In meinem Lab.</h2>
-            <p class="lab-lead">
-              Ich probiere in meinem Homelab Dienste aus, untersuche Fehler und
-              teste Änderungen, bevor ich sie dauerhaft übernehme.
-              Wiederherstellbarkeit und Wartbarkeit sind mir wichtiger als die
-              Anzahl meiner Container.
-            </p>
-          </div>
-          <div class="lab-items">
-            <div class="lab-item">
-              <span>01</span>
-              <div>
-                <h3>Virtualisierung</h3>
-                <p>
-                  Ich nutze Proxmox für virtuelle Maschinen und getrennte
-                  Testumgebungen.
-                </p>
-              </div>
-            </div>
-            <div class="lab-item">
-              <span>02</span>
-              <div>
-                <h3>Netzwerk und Dienste</h3>
-                <p>
-                  Ich arbeite mit Docker Compose, Reverse Proxies, WireGuard und
-                  DNS und dokumentiere meine Konfiguration.
-                </p>
-              </div>
-            </div>
-            <div class="lab-item">
-              <span>03</span>
-              <div>
-                <h3>Betrieb</h3>
-                <p>
-                  Ich nutze Uptime Kuma und Zabbix, um Erreichbarkeit und
-                  Systemzustände zu untersuchen.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section
-        class="section about-section"
-        id="about"
-        aria-labelledby="about-title"
-      >
-        <div class="shell about-layout">
+        <div class="shell notebook-layout">
           <div>
-            <p class="kicker">04 / ÜBER MICH</p>
-            <h2 id="about-title">Mein Einstieg war die Systemintegration.</h2>
-            <p class="about-lead">
-              Nach meiner Ausbildung zum Fachinformatiker für Systemintegration
-              arbeite ich heute in IT-Administration und Digitalisierung. Mein
-              Berufsalltag und meine privaten Projekte ergänzen sich: Ich lerne,
-              indem ich Dinge aufbaue, betreibe und repariere.
+            <p class="kicker">AUS MEINEN NOTIZEN</p>
+            <h2 id="journal-title">Ich lerne weiter. Und schreibe mit.</h2>
+            <a class="note-link" href="/de/notizen/monitoring.html"
+              >Wie ich Monitoring angehe <span aria-hidden="true">↗</span></a
+            >
+            <p>
+              Ich wähle Signale, die mir zeigen, ob ein Dienst tatsächlich
+              funktioniert.
             </p>
+            <p class="other-project">
+              Außerdem entwickle ich
+              <a href="https://github.com/Luis-0508/pizza-order-tool"
+                >pizza-order-tool</a
+              >
+              ·
+              <a href="https://luis-0508.github.io/pizza-order-tool/"
+                >Meine Demo ausprobieren ↗</a
+              >
+            </p>
+          </div>
+          <div class="project-details">
+            <details id="homelab">
+              <summary>Einblick in mein Homelab</summary>
+              <p>
+                Ich nutze Proxmox für virtuelle Maschinen und isolierte
+                Testumgebungen. Ich arbeite mit Docker Compose, Reverse Proxies,
+                WireGuard und DNS. Mit Uptime Kuma und Zabbix untersuche ich
+                Verfügbarkeit und Systemzustand.
+              </p>
+            </details>
+            <details id="nextcloud">
+              <summary>Mein Nextcloud-Fokus</summary>
+              <p>
+                Mich interessiert, durch Self-Hosting die Kontrolle über meine
+                Dateien zu behalten. Mit Nextcloud beschäftige ich mich mit der
+                Praxis, eine Plattform für Dateien und Zusammenarbeit selbst zu
+                betreiben.
+              </p>
+            </details>
+            <details id="nerve">
+              <summary>Meine Arbeit an NERVE</summary>
+              <p>
+                Ich entwickle mein selbst gehostetes Projekt für
+                Netzwerkerkennung, Geräteinventar, Visualisierung und
+                Verwaltung. Die vollständige Topologie ist noch in Arbeit. Mein
+                Repository und die internen Oberflächen bleiben privat.
+              </p>
+            </details>
+            <details id="cykla">
+              <summary>Meine Arbeit an CYKLA</summary>
+              <p>
+                Ich entwickle meine Zyklus-App mit Expo für iOS und Android.
+                Einträge bleiben lokal, und ich trenne erfasste Daten von
+                berechneten Vorhersagen. Mein Repository ist privat; die
+                Illustration oben ist kein Screenshot.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -327,31 +382,32 @@
       >
         <div class="shell contact-layout">
           <div>
-            <p class="kicker">05 / KONTAKT</p>
-            <h2 id="contact-title">Ich freue mich über Austausch.</h2>
+            <h2 id="contact-title">Kontakt</h2>
             <p>
-              Ich tausche mich gerne über Infrastruktur, Automatisierung und
-              meine Projekte aus. Auf GitHub bin ich erreichbar.
+              Ich tausche mich gern über Infrastruktur, Automatisierung und
+              meine Projekte aus. Auf GitHub bin ich zu finden.
             </p>
+            <a class="button primary" href="https://github.com/Luis-0508"
+              >Mein GitHub-Profil <span aria-hidden="true">↗</span></a
+            >
           </div>
-          <a
-            class="primary-link"
-            href="https://github.com/Luis-0508"
-            target="_blank"
-            rel="noopener noreferrer"
-            >Mein GitHub-Profil<span aria-hidden="true">↗</span></a
-          >
+          <div class="closing-panel">
+            <p>Ich entwickle. Ich betreibe.<br />Ich lerne. Ich verbessere.</p>
+            <span aria-hidden="true">—</span>
+          </div>
         </div>
       </section>
     </main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <a class="footer-wordmark" href="/de/">luis<span>.</span></a>
-        <p>
-          Ich baue diese Seite mit HTML &amp; CSS. Ohne Analytics oder externe
-          Schriftarten. Mein Profilbild lade ich von GitHub.
-        </p>
-        <a class="back-top" href="#top" aria-label="Nach oben">↑</a>
+        <a class="footer-wordmark" href="/de/">Luis<span>.</span></a>
+        <p>IT, Infrastruktur und eigene Projekte.</p>
+        <nav aria-label="Fußnavigation">
+          <a href="/de/#top">Startseite</a><a href="/de/#work">Projekte</a
+          ><a href="/de/#about">Über mich</a><a href="/de/#contact">Kontakt</a>
+        </nav>
+        <a href="https://github.com/Luis-0508">GitHub ↗</a
+        ><a href="#top" aria-label="Zurück nach oben">↑</a>
       </div>
     </footer>
   </body>
