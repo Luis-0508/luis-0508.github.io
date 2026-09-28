@@ -1,38 +1,44 @@
-# Luis — personal website
+# My personal website
 
-A small personal portfolio about systems administration, homelab infrastructure, software projects, and technical notes. German is the default language, with a complete English version.
+I use this repository for my personal portfolio at [luis-0508.github.io](https://luis-0508.github.io/). I write about my work in systems administration, the infrastructure I run in my homelab, my software projects, and lessons from troubleshooting and operating systems.
 
-## Pages
+I write the public-facing content in the first person in both languages. I use English as the default language and maintain the German version alongside it.
 
-- German home: /
-- English home: /en/
-- German technical note: /notizen/monitoring.html
-- English technical note: /en/notes/monitoring.html
+## Pages and languages
 
-The site is intentionally static: semantic HTML, one shared CSS file, no client-side runtime dependencies, no analytics, and no external fonts. It uses Luis's GitHub avatar and includes canonical metadata, hreflang links, a sitemap, and a minimal favicon.
+| Page | English (default) | German |
+| --- | --- | --- |
+| Portfolio | [/](/) | [/de/](/de/) |
+| Monitoring note | [/notes/monitoring.html](/notes/monitoring.html) | [/de/notizen/monitoring.html](/de/notizen/monitoring.html) |
 
-## Local preview
+I keep the former `/en/`, `/en/notes/monitoring.html`, and `/notizen/monitoring.html` addresses as noindex redirects so existing links can still reach the correct content. I use canonical URLs and hreflang links on the four current pages.
 
-From the repository root:
+## Design and implementation
 
-    python3 -m http.server 8000
+I keep the site deliberately small: semantic HTML, one shared CSS file, and no client-side framework or runtime dependencies. I use a restrained dark layout, responsive typography, my GitHub avatar, a minimal favicon, and visible keyboard focus. I don't add analytics, trackers, or external font services.
 
-Open http://localhost:8000/ and http://localhost:8000/en/. Review both articles and test mobile and desktop widths as well.
+I describe NERVE and Cykla only at the level I've approved for public sharing. I don't link to their private repositories or present planned features as finished. I haven't added a LinkedIn link because I still need to provide my exact profile URL; I don't want a guessed profile or a placeholder link.
 
-## Checks
+## Preview and checks
 
-Run:
+I preview the site locally from the repository root:
 
-    python3 scripts/check_site.py
+```sh
+python3 -m http.server 8000
+```
 
-GitHub Actions runs the same validation on pull requests and pushes to main.
+I then open `http://localhost:8000/` for English and `http://localhost:8000/de/` for German. I check both monitoring articles and the legacy redirects at desktop and mobile widths.
 
-## Content and publishing
+Before I merge changes, I run:
 
-- NERVE and Cykla are private projects. Their descriptions are deliberately high-level and neither project links to a private repository.
-- The exact LinkedIn profile URL is still needed. Add it to both contact sections once Luis provides it; never guess the URL.
-- The repository must remain private during review. After approval, make it public, merge the pull request, and enable GitHub Pages for main at the repository root.
-- This pull request does not change repository visibility or enable Pages.
-- Do not disclose employer infrastructure details, internal network information, credentials, or unapproved personal details.
+```sh
+python3 scripts/check_site.py
+```
 
-See AGENTS.md for design, editorial, and contribution guidance.
+I also use the GitHub Actions `Check static site` workflow for pull requests and pushes to `main`. When the workflow succeeds, its `portfolio-preview` artifact contains the pages and assets I can inspect before merging.
+
+## Publishing and contributions
+
+I keep the website source public but make content changes through feature branches and English-language pull requests. I review the published copy, especially details about my private projects, before merging. GitHub Pages can deploy the reviewed site from `main` at the repository root once it is configured.
+
+I keep implementation and editorial guidance in [AGENTS.md](./AGENTS.md). I don't include private infrastructure details, employer systems, internal network addresses, or credentials in public content.
