@@ -12,6 +12,10 @@ PAGES = {
     "de/index.html": ("de", "/de/", "/"),
     "notes/monitoring.html": ("en", "/", "/de/notizen/monitoring.html"),
     "de/notizen/monitoring.html": ("de", "/de/", "/notes/monitoring.html"),
+    "doppio/privacy.html": ("en", "/", "/de/doppio/privacy.html"),
+    "doppio/terms.html": ("en", "/", "/de/doppio/terms.html"),
+    "de/doppio/privacy.html": ("de", "/de/", "/doppio/privacy.html"),
+    "de/doppio/terms.html": ("de", "/de/", "/doppio/terms.html"),
 }
 ALIASES = {
     "en/index.html": "/",
@@ -23,6 +27,10 @@ ROUTES = {
     "de/index.html": ("/de/", "/", "/de/"),
     "notes/monitoring.html": ("/notes/monitoring.html", "/notes/monitoring.html", "/de/notizen/monitoring.html"),
     "de/notizen/monitoring.html": ("/de/notizen/monitoring.html", "/notes/monitoring.html", "/de/notizen/monitoring.html"),
+    "doppio/privacy.html": ("/doppio/privacy.html", "/doppio/privacy.html", "/de/doppio/privacy.html"),
+    "doppio/terms.html": ("/doppio/terms.html", "/doppio/terms.html", "/de/doppio/terms.html"),
+    "de/doppio/privacy.html": ("/de/doppio/privacy.html", "/doppio/privacy.html", "/de/doppio/privacy.html"),
+    "de/doppio/terms.html": ("/de/doppio/terms.html", "/doppio/terms.html", "/de/doppio/terms.html"),
 }
 
 class Page(HTMLParser):
