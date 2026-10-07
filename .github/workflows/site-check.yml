@@ -24,6 +24,7 @@ jobs:
           path: |
             index.html
             de/
+            doppio/
             notes/
             en/
             notizen/
