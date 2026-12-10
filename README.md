@@ -1,8 +1,36 @@
+<div align="center">
+
+<img src="assets/favicon.svg" alt="" width="88" height="88">
+
 # Luis — personal IT portfolio
+
+**My bilingual static website about systems administration, my software projects and my homelab.**
+
+[![Site check](https://github.com/Luis-0508/luis-0508.github.io/actions/workflows/site-check.yml/badge.svg)](https://github.com/Luis-0508/luis-0508.github.io/actions/workflows/site-check.yml)
+[![Live site](https://img.shields.io/badge/live-GitHub_Pages-222?logo=github&logoColor=white)](https://luis-0508.github.io/)
+
+<img src="docs/images/home.webp" alt="English homepage with introduction, workspace illustration and project cards" width="900">
+
+</div>
+
+## Overview
 
 I use this static website to introduce my work in systems administration, share my software projects and document what I learn in my homelab.
 
 The default language is **English** at `/`; the full German version is at `/de/`. I designed the site as a dark personal IT portfolio with restrained cyan accents and sans-serif typography. Everything is plain HTML and CSS. I don't use a client-side framework, analytics or external font services.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="72%"><img src="docs/images/article.webp" alt="Monitoring note on desktop"></td>
+    <td width="28%"><img src="docs/images/mobile.webp" alt="German homepage on a phone"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>Notes.</b> A narrow reading column for articles.</td>
+    <td valign="top"><b>Mobile.</b> The German homepage at 390 px.</td>
+  </tr>
+</table>
 
 ## Pages and compatibility
 
